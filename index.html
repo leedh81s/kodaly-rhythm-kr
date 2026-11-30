@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코다이 4/4 리듬 읽기 연습 & 퀴즈</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .control-group h3 {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .toggle-btn:hover { background: #f1f5f9; }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .rhythm-options {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .rhythm-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .rhythm-header h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .preset-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .preset-btn:hover { background: #e2e8f0; }
+
+    .groups-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rhythm-group-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fcfdff;
+    }
+
+    .rhythm-group-box.tier-basic { border-left: 4px solid #3b82f6; }
+    .rhythm-group-box.tier-beat1 { border-left: 4px solid #10b981; }
+    .rhythm-group-box.tier-adv   { border-left: 4px solid #f59e0b; background: #fffdf7; }
+
+    .group-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .group-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-desc {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .group-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 6px;
+    }
+
+    .mini-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .cross-beat-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cross-beat-toggle input {
+      accent-color: #d97706;
+      margin: 0;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      user-select: none;
+      background: #fff;
+    }
+
+    .check-item:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .check-item input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+    }
+
+    .check-sub {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-left: auto;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .action-left, .action-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-play {
+      background: #0f766e;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+    }
+
+    .btn-play:hover { background: #0d9488; }
+    .btn-play.playing { background: #dc2626; }
+
+    .btn-quiz {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
+    }
+
+    .btn-quiz:hover { background: #6d28d9; }
+    .btn-quiz.playing { background: #dc2626; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+    }
+
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .bpm-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .bpm-control input[type="range"] {
+      width: 85px;
+      accent-color: var(--primary);
+    }
+
+    .inline-check {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .quiz-settings-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
+    .quiz-settings-title {
+      font-weight: 800;
+      color: #5b21b6;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: #fff;
+      border: 1px solid #ddd6fe;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .radio-pill input {
+      accent-color: #7c3aed;
+      margin: 0;
+    }
+
+    .judge-select {
+      padding: 4px 8px;
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sync-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #ddd6fe;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: #4c1d95;
+    }
+
+    .mic-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #ddd6fe;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .mic-controls.visible { display: inline-flex; }
+
+    .mic-meter {
+      width: 70px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .mic-meter-fill {
+      width: 0%;
+      height: 100%;
+      background: #7c3aed;
+      transition: width 0.05s linear;
+    }
+
+    .practice-stage { position: relative; }
+    .focus-toolbar { display: none; }
+
+    .score-board {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-board.quiz-hide-syllables .syllable-text { opacity: 0; }
+
+    .score-row {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .score-row svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .status-banner {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f766e;
+      min-height: 26px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .status-banner.quiz-active { color: #6d28d9; }
+
+    .syllable-text {
+      font-size: 15px;
+      font-weight: 700;
+      fill: #1e293b;
+      text-anchor: middle;
+      transition: opacity 0.2s ease;
+    }
+
+    .syllable-text.compact { font-size: 13.5px; }
+
+    .beat-num-text {
+      font-size: 13px;
+      font-weight: 700;
+      fill: #94a3b8;
+      text-anchor: middle;
+    }
+
+    .beat-bg {
+      fill: transparent;
+      stroke: transparent;
+      transition: fill 0.08s ease;
+    }
+
+    .playhead-sprite {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .playhead-sprite.visible { opacity: 1; }
+
+    .playhead-sprite.mode-quiz .playhead-glow { fill: rgba(124, 58, 237, 0.16); }
+    .playhead-sprite.mode-quiz .playhead-line { stroke: #7c3aed; }
+    .playhead-sprite.mode-quiz .playhead-head { fill: #7c3aed; }
+    .playhead-sprite.mode-quiz .playhead-count { fill: #6d28d9; }
+
+    .playhead-sprite.mode-listen .playhead-glow { fill: rgba(15, 118, 110, 0.15); }
+    .playhead-sprite.mode-listen .playhead-line { stroke: #0f766e; }
+    .playhead-sprite.mode-listen .playhead-head { fill: #0f766e; }
+    .playhead-sprite.mode-listen .playhead-count { fill: #0f766e; }
+
+    .playhead-count {
+      font-size: 14px;
+      font-weight: 900;
+      text-anchor: middle;
+    }
+
+    .playhead-sprite.countin-wait .playhead-line {
+      stroke-dasharray: 5 4;
+      opacity: 0.7;
+    }
+
+    .user-tap-marker {
+      fill: #8b5cf6;
+      stroke: #ffffff;
+      stroke-width: 1.5;
+      opacity: 0.9;
+    }
+
+    .grade-mark {
+      font-size: 14px;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .note-group.grade-perfect .beat-bg {
+      fill: rgba(16, 185, 129, 0.10);
+      stroke: rgba(16, 185, 129, 0.45);
+      stroke-width: 1.5;
+    }
+    .note-group.grade-perfect .grade-mark { fill: #059669; }
+
+    .note-group.grade-good .beat-bg {
+      fill: rgba(59, 130, 246, 0.10);
+      stroke: rgba(59, 130, 246, 0.45);
+      stroke-width: 1.5;
+    }
+    .note-group.grade-good .grade-mark { fill: #2563eb; }
+
+    .note-group.grade-miss .beat-bg {
+      fill: rgba(239, 68, 68, 0.10);
+      stroke: rgba(239, 68, 68, 0.5);
+      stroke-width: 1.5;
+    }
+    .note-group.grade-miss .grade-mark { fill: #dc2626; }
+
+    .note-group.active-beat .beat-bg {
+      fill: rgba(244, 63, 94, 0.15) !important;
+      stroke: rgba(244, 63, 94, 0.65) !important;
+      stroke-width: 2;
+    }
+
+    .note-group.active-beat ellipse,
+    .note-group.active-beat path,
+    .note-group.active-beat line {
+      stroke: #e11d48;
+    }
+    .note-group.active-beat .filled-shape { fill: #e11d48; }
+    .note-group.active-beat .syllable-text { fill: #e11d48; }
+
+    .quiz-interaction-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-shrink: 0;
+    }
+
+    .quiz-interaction-area.visible { display: flex; }
+
+    .tap-pad {
+      width: 100%;
+      max-width: 560px;
+      padding: 18px 24px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .tap-pad:active, .tap-pad.tapped {
+      transform: scale(0.97);
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      box-shadow: 0 2px 8px rgba(219, 39, 119, 0.4);
+    }
+
+    .tap-pad.disabled-pad {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: default;
+      transform: none;
+    }
+
+    .quiz-result-card {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      background: #f8fafc;
+      border: 2px solid #ddd6fe;
+      border-radius: 14px;
+      padding: 14px 18px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .quiz-result-card.visible { display: flex; }
+
+    .result-main {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .result-score-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .result-score-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #6d28d9;
+      line-height: 1;
+    }
+
+    .result-summary-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .result-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    .metric-pill strong {
+      color: #6d28d9;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.focus-mode { overflow: hidden; }
+
+    body.focus-mode .practice-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 26px 20px;
+    }
+
+    body.focus-mode .focus-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    body.focus-mode .focus-toolbar-left,
+    body.focus-mode .focus-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.focus-mode .focus-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    body.focus-mode .status-banner {
+      font-size: 1.2rem;
+      margin: 10px 0 4px;
+      min-height: 28px;
+      flex-shrink: 0;
+    }
+
+    body.focus-mode .score-board {
+      flex: 1;
+      border: none;
+      box-shadow: none;
+      padding: 4px 0;
+      min-height: 0;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    body.focus-mode .score-row {
+      max-width: 1360px;
+      width: 100%;
+    }
+
+    body.focus-mode .score-board[data-rows="1"] .score-row svg {
+      max-height: calc(100vh - 295px);
+    }
+
+    body.focus-mode .score-board[data-rows="4"] .score-row svg {
+      max-height: calc((100vh - 315px) / 4);
+    }
+
+    .print-only-header { display: none; }
+
+    .shortcut-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 12px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .panel, .action-bar, .quiz-settings-bar, .status-banner, .shortcut-hint, .focus-toolbar, .quiz-interaction-area {
+        display: none !important;
+      }
+      .print-only-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 24px;
+      }
+      .print-only-header h2 { margin: 0; font-size: 1.4rem; }
+      .score-board { border: none; box-shadow: none; padding: 0; gap: 28px; }
+      .grade-mark, .playhead-sprite, .user-tap-marker { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>코다이(Kodály) 4/4 리듬 읽기 연습 & 퀴즈</h1>
+      <p>교과서 리듬 표기법으로 악보를 읽고, 리듬 패턴·템포 안정성·박자 합치도를 총체적으로 평가받아 보세요.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls-grid">
+        <div class="control-group">
+          <h3>마디 수 (줄당)</h3>
+          <div class="btn-group" id="measures-group">
+            <button class="toggle-btn active" data-value="1">1마디 (4박)</button>
+            <button class="toggle-btn" data-value="2">2마디 (8박)</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>악보 줄 수</h3>
+          <div class="btn-group" id="rows-group">
+            <button class="toggle-btn active" data-value="1">1줄 (집중 연습)</button>
+            <button class="toggle-btn" data-value="4">4줄 (악보지 출력)</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>리듬 음절 표기</h3>
+          <div class="btn-group" id="syllable-group">
+            <button class="toggle-btn active" data-value="ko">한국어 (교과서)</button>
+            <button class="toggle-btn" data-value="en">영어 (ta / ti)</button>
+            <button class="toggle-btn" data-value="none">숨기기</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>박자 가이드</h3>
+          <div class="btn-group" id="guide-group">
+            <button class="toggle-btn active" data-value="on">박자 번호 표시 (1 2 3 4)</button>
+            <button class="toggle-btn" data-value="off">숨기기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rhythm-options">
+        <div class="rhythm-header">
+          <h3>출제할 리듬 요소 선택</h3>
+          <div class="preset-btns">
+            <button class="preset-btn" data-preset="basic">1단계: 기초 (정박)</button>
+            <button class="preset-btn" data-preset="beat1">2단계: 1박 컴비네이션</button>
+            <button class="preset-btn" data-preset="adv">3단계: 고급 (박 넘김)</button>
+            <button class="preset-btn" data-preset="all">전체 선택</button>
+          </div>
+        </div>
+
+        <div class="groups-stack">
+          <div class="rhythm-group-box tier-basic">
+            <div class="group-top">
+              <div class="group-title">
+                <span>1단계 · 기초 및 정박 긴 리듬</span>
+                <span class="group-desc">정박에 시작해 길이를 유지하는 기본 음표와 쉼표</span>
+              </div>
+              <div class="group-actions">
+                <button class="mini-btn" data-group-action="all" data-group="basic">전체</button>
+                <button class="mini-btn" data-group-action="none" data-group="basic">해제</button>
+              </div>
+            </div>
+            <div class="checkbox-grid" id="grid-basic"></div>
+          </div>
+
+          <div class="rhythm-group-box tier-beat1">
+            <div class="group-top">
+              <div class="group-title">
+                <span>2단계 · 1박자 컴비네이션</span>
+                <span class="group-desc">한 박자 구간 안에서 세분화되는 리듬 조합</span>
+              </div>
+              <div class="group-actions">
+                <button class="mini-btn" data-group-action="all" data-group="beat1">전체</button>
+                <button class="mini-btn" data-group-action="none" data-group="beat1">해제</button>
+              </div>
+            </div>
+            <div class="checkbox-grid" id="grid-beat1"></div>
+          </div>
+
+          <div class="rhythm-group-box tier-adv">
+            <div class="group-top">
+              <div class="group-title">
+                <span>3단계 · 고급 (박 경계 넘김 · 당김음)</span>
+                <span class="group-desc">한 박자를 넘어 엇박/당김으로 연결되는 리듬</span>
+              </div>
+              <div class="group-actions">
+                <label class="cross-beat-toggle" title="2박째에서 시작해 3박째로 넘어가는 배치를 허용합니다">
+                  <input type="checkbox" id="chk-cross-mid" />
+                  2~3박 경계 넘김 허용
+                </label>
+                <button class="mini-btn" data-group-action="all" data-group="adv">전체</button>
+                <button class="mini-btn" data-group-action="none" data-group="adv">해제</button>
+              </div>
+            </div>
+            <div class="checkbox-grid" id="grid-adv"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-bar">
+      <div class="action-left">
+        <button class="btn-primary" id="btn-generate">새 악보 (Space)</button>
+        <button class="btn-play" id="btn-play">▶ 들어보기</button>
+        <button class="btn-quiz" id="btn-quiz">🎯 퀴즈 시작</button>
+        <div class="bpm-control">
+          <span>BPM</span>
+          <input type="range" id="bpm-slider" min="50" max="140" value="80" />
+          <span id="bpm-val">80</span>
+        </div>
+        <label class="inline-check">
+          <input type="checkbox" id="chk-metronome" checked style="accent-color:#0f766e;" />
+          메트로놈
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="chk-autofocus" checked style="accent-color:#2563eb;" />
+          크게 보기
+        </label>
+      </div>
+      <div class="action-right">
+        <button class="btn-outline" id="btn-open-focus">⛶ 크게 보기</button>
+        <button class="btn-outline" id="btn-print">🖨️ 인쇄</button>
+      </div>
+    </div>
+
+    <div class="quiz-settings-bar">
+      <span class="quiz-settings-title">🎯 퀴즈 설정</span>
+      <label class="radio-pill">
+        <input type="radio" name="quiz-input-mode" value="tap" checked />
+        ⌨️ 탭 (Space / 터치)
+      </label>
+      <label class="radio-pill">
+        <input type="radio" name="quiz-input-mode" value="mic" />
+        🎤 마이크 (박수/소리)
+      </label>
+      <div class="mic-controls" id="mic-controls">
+        <span>감도</span>
+        <input type="range" id="mic-sens" min="2" max="25" value="8" style="width:65px;accent-color:#7c3aed;" />
+        <div class="mic-meter"><div class="mic-meter-fill" id="mic-meter-fill"></div></div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#5b21b6;">
+        판정
+        <select class="judge-select" id="quiz-judge-level">
+          <option value="relaxed" selected>편안함 (연습용)</option>
+          <option value="normal">보통</option>
+          <option value="strict">엄격</option>
+        </select>
+      </label>
+      <div class="sync-box" title="블루투스 스피커·이어폰 사용 시 값이 높을수록 소리에 맞춰 선이 따라갑니다">
+        <span>싱크</span>
+        <input type="range" id="sync-slider" min="-50" max="250" step="10" value="0" style="width:65px;accent-color:#7c3aed;" />
+        <span id="sync-val">0ms</span>
+      </div>
+      <label class="inline-check" style="margin-left:auto;">
+        <input type="checkbox" id="chk-quiz-hide-syl" style="accent-color:#7c3aed;" />
+        연주 중 음절 가리기
+      </label>
+    </div>
+
+    <div class="print-only-header">
+      <h2>4/4박자 코다이 리듬 읽기 연습</h2>
+      <span>이름: ___________________ &nbsp;&nbsp; 날짜: _______________</span>
+    </div>
+
+    <div class="practice-stage" id="practice-stage">
+      <div class="focus-toolbar">
+        <div class="focus-toolbar-left">
+          <span class="focus-badge" id="focus-info-badge">4/4박자 · 80 BPM</span>
+          <button class="btn-play" id="btn-focus-play">▶ 들어보기</button>
+          <button class="btn-quiz" id="btn-focus-quiz">🎯 퀴즈</button>
+          <button class="btn-primary" id="btn-focus-generate">새 악보 (Space)</button>
+        </div>
+        <div class="focus-toolbar-right">
+          <button class="btn-outline" id="btn-fullscreen">⛶ 모니터 전체화면</button>
+          <button class="btn-outline" id="btn-exit-focus">✕ 나가기 (ESC)</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="status-banner"></div>
+      <main class="score-board" id="score-board" data-rows="1"></main>
+
+      <div class="quiz-interaction-area" id="quiz-interaction-area">
+        <button class="tap-pad" id="btn-tap-pad">👏 박자에 맞춰 여기를 탭하거나 Space 키를 누르세요!</button>
+        <div class="quiz-result-card" id="quiz-result-card">
+          <div class="result-main">
+            <div class="result-score-wrap">
+              <span class="result-score-num" id="res-score">100점</span>
+              <span class="result-summary-text" id="res-summary"></span>
+            </div>
+            <div class="result-metrics" id="res-metrics"></div>
+          </div>
+          <div class="result-actions">
+            <button class="btn-quiz" id="btn-retry-quiz">🎯 같은 문제 다시 풀기</button>
+            <button class="btn-primary" id="btn-next-quiz">새 문제 퀴즈 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcut-hint">
+      단축키: <strong>Space</strong> 새 악보 생성 (퀴즈 중에는 <strong>리듬 탭</strong>) · <strong>Enter</strong> 들어보기 · <strong>ESC</strong> 크게 보기 나가기
+    </div>
+  </div>
+
+  <script>
+    const RHYTHM_PATTERNS = [
+      { id: 'q',    group: 'basic', name: '4분음표 (타)',       duration: 1, ko: ['타'],       en: ['ta'],       hits: [0],      defaultOn: true },
+      { id: 'ee',   group: 'basic', name: '8분음표 2개 (티티)',  duration: 1, ko: ['티', '티'], en: ['ti', 'ti'], hits: [0, 0.5], defaultOn: true },
+      { id: 'qr',   group: 'basic', name: '4분쉼표 (쉼)',       duration: 1, ko: ['쉼'],       en: ['sh'],       hits: [],       defaultOn: true },
+      { id: 'h',    group: 'basic', name: '2분음표 (타아)',     duration: 2, ko: ['타아'],     en: ['ta-a'],     hits: [0],      defaultOn: true },
+      { id: 'hr',   group: 'basic', name: '2분쉼표 (쉬임)',     duration: 2, ko: ['쉬임'],     en: ['sh-h'],     hits: [],       defaultOn: false },
+      { id: 'dh',   group: 'basic', name: '점2분음표 (타아아)', duration: 3, ko: ['타아아'],   en: ['ta-a-a'],   hits: [0],      defaultOn: false },
+      { id: 'dhr',  group: 'basic', name: '점2분쉼표 (쉬이임)', duration: 3, ko: ['쉬이임'],   en: ['sh-h-h'],   hits: [],       defaultOn: false },
+      { id: 'w',    group: 'basic', name: '온음표 (타아아아)',   duration: 4, ko: ['타아아아'], en: ['ta-a-a-a'], hits: [0],      defaultOn: false },
+
+      { id: 'er_e', name: '8분쉼표+8분 (쉬 티)',   group: 'beat1', duration: 1, ko: ['쉬', '티'],           en: ['sh', 'ti'],           hits: [0.5],                defaultOn: false },
+      { id: 'e_er', name: '8분+8분쉼표 (티 쉬)',   group: 'beat1', duration: 1, ko: ['티', '쉬'],           en: ['ti', 'sh'],           hits: [0],                  defaultOn: false },
+      { id: 'ssss', name: '16분 4개 (틸릴릴리)',   group: 'beat1', duration: 1, ko: ['틸', '릴', '릴', '리'], en: ['ti', 'ri', 'ti', 'ri'], hits: [0, 0.25, 0.5, 0.75], defaultOn: false },
+      { id: 'ess',  name: '8분+16분 2개 (티티리)', group: 'beat1', duration: 1, ko: ['티', '티', '리'],     en: ['ti', 'ti', 'ri'],     hits: [0, 0.5, 0.75],       defaultOn: false },
+      { id: 'sse',  name: '16분 2개+8분 (티리티)', group: 'beat1', duration: 1, ko: ['티', '리', '티'],     en: ['ti', 'ri', 'ti'],     hits: [0, 0.25, 0.5],       defaultOn: false },
+      { id: 'de_s', name: '점8분+16분 (팀 리)',    group: 'beat1', duration: 1, ko: ['팀', '리'],           en: ['tim', 'ri'],          hits: [0, 0.75],            defaultOn: false },
+      { id: 's_de', name: '16분+점8분 (리 팀-)',   group: 'beat1', duration: 1, ko: ['리', '팀-'],          en: ['ri', 'tim-'],         hits: [0, 0.25],            defaultOn: false },
+
+      { id: 'eqe',  name: '당김음 (티 타 티)',     group: 'adv', duration: 2, ko: ['티', '타', '티'], en: ['ti', 'ta', 'ti'], hits: [0, 0.5, 1.5], defaultOn: false },
+      { id: 'dqe',  name: '점4분+8분 (타이 티)',   group: 'adv', duration: 2, ko: ['타이', '티'],     en: ['tai', 'ti'],      hits: [0, 1.5],      defaultOn: false },
+      { id: 'e_dq', name: '8분+점4분 (티 타이)',   group: 'adv', duration: 2, ko: ['티', '타이'],     en: ['ti', 'tai'],      hits: [0, 0.5],      defaultOn: false }
+    ];
+
+    const state = {
+      measuresPerRow: 1,
+      rows: 1,
+      syllableMode: 'ko',
+      showBeatNums: true,
+      bpm: 80,
+      extraSyncMs: 0,
+      allowCrossMidBeat: false,
+      enabledPatterns: new Set(RHYTHM_PATTERNS.filter(p => p.defaultOn).map(p => p.id)),
+      scoreRows: [],
+      isPlaying: false,
+      isFocusMode: false,
+      quizPhase: 'idle',
+      quizInputMode: 'tap',
+      quizJudgeLevel: 'relaxed',
+      quizPracticeStart: 0,
+      quizPracticeEnd: 0,
+      quizGradeEndLimit: 0,
+      quizSecPerBeat: 0.75,
+      userTaps: []
+    };
+
+    const BEAT_HEAD_OFFSET = 0.10;
+
+    const crossMidCheckbox = document.getElementById('chk-cross-mid');
+    crossMidCheckbox.addEventListener('change', () => {
+      state.allowCrossMidBeat = crossMidCheckbox.checked;
+      generateAndRender();
+    });
+
+    document.getElementById('quiz-judge-level').addEventListener('change', e => {
+      state.quizJudgeLevel = e.target.value;
+    });
+
+    const syncSlider = document.getElementById('sync-slider');
+    const syncVal = document.getElementById('sync-val');
+    syncSlider.addEventListener('input', () => {
+      state.extraSyncMs = Number(syncSlider.value);
+      syncVal.textContent = `${state.extraSyncMs > 0 ? '+' : ''}${state.extraSyncMs}ms`;
+    });
+
+    function renderCheckboxes() {
+      const grids = {
+        basic: document.getElementById('grid-basic'),
+        beat1: document.getElementById('grid-beat1'),
+        adv: document.getElementById('grid-adv')
+      };
+      Object.values(grids).forEach(g => { g.innerHTML = ''; });
+
+      RHYTHM_PATTERNS.forEach(p => {
+        const label = document.createElement('label');
+        label.className = 'check-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = state.enabledPatterns.has(p.id);
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            state.enabledPatterns.add(p.id);
+          } else {
+            if (state.enabledPatterns.size === 1) {
+              cb.checked = true;
+              return;
+            }
+            state.enabledPatterns.delete(p.id);
+          }
+          generateAndRender();
+        });
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = p.name;
+
+        const subSpan = document.createElement('span');
+        subSpan.className = 'check-sub';
+        subSpan.textContent = `${p.duration}박`;
+
+        label.appendChild(cb);
+        label.appendChild(textSpan);
+        label.appendChild(subSpan);
+        grids[p.group].appendChild(label);
+      });
+    }
+
+    document.querySelectorAll('[data-group-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        const action = btn.dataset.groupAction;
+        const groupIds = RHYTHM_PATTERNS.filter(p => p.group === group).map(p => p.id);
+
+        if (action === 'all') {
+          groupIds.forEach(id => state.enabledPatterns.add(id));
+        } else {
+          const remainingCount = [...state.enabledPatterns].filter(id => !groupIds.includes(id)).length;
+          if (remainingCount === 0) {
+            groupIds.forEach((id, idx) => {
+              if (idx > 0 && state.enabledPatterns.size > 1) {
+                state.enabledPatterns.delete(id);
+              }
+            });
+          } else {
+            groupIds.forEach(id => state.enabledPatterns.delete(id));
+          }
+        }
+        renderCheckboxes();
+        generateAndRender();
+      });
+    });
+
+    function setupToggleGroup(groupId, onChange) {
+      const group = document.getElementById(groupId);
+      const btns = group.querySelectorAll('.toggle-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          onChange(btn.dataset.value);
+        });
+      });
+    }
+
+    setupToggleGroup('measures-group', val => {
+      state.measuresPerRow = Number(val);
+      generateAndRender();
+    });
+
+    setupToggleGroup('rows-group', val => {
+      state.rows = Number(val);
+      generateAndRender();
+    });
+
+    setupToggleGroup('syllable-group', val => {
+      state.syllableMode = val;
+      renderScore();
+    });
+
+    setupToggleGroup('guide-group', val => {
+      state.showBeatNums = val === 'on';
+      renderScore();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.preset;
+        state.enabledPatterns.clear();
+
+        if (preset === 'basic') {
+          RHYTHM_PATTERNS.filter(p => p.group === 'basic').forEach(p => state.enabledPatterns.add(p.id));
+          state.allowCrossMidBeat = false;
+        } else if (preset === 'beat1') {
+          ['q', 'ee', 'qr'].forEach(id => state.enabledPatterns.add(id));
+          RHYTHM_PATTERNS.filter(p => p.group === 'beat1').forEach(p => state.enabledPatterns.add(p.id));
+          state.allowCrossMidBeat = false;
+        } else if (preset === 'adv') {
+          ['q', 'ee', 'qr', 'h'].forEach(id => state.enabledPatterns.add(id));
+          RHYTHM_PATTERNS.filter(p => p.group === 'beat1' || p.group === 'adv').forEach(p => state.enabledPatterns.add(p.id));
+          state.allowCrossMidBeat = true;
+        } else {
+          RHYTHM_PATTERNS.forEach(p => state.enabledPatterns.add(p.id));
+          state.allowCrossMidBeat = true;
+        }
+
+        crossMidCheckbox.checked = state.allowCrossMidBeat;
+        renderCheckboxes();
+        generateAndRender();
+      });
+    });
+
+    function generateMeasure(depth = 0) {
+      const pool = RHYTHM_PATTERNS.filter(p => state.enabledPatterns.has(p.id));
+      const items = [];
+      let beat = 0;
+
+      while (beat < 4) {
+        const remaining = 4 - beat;
+        let candidates = pool.filter(p => {
+          if (p.duration > remaining) return false;
+          if (p.duration === 4 && beat !== 0) return false;
+          if (!state.allowCrossMidBeat) {
+            if (p.duration === 2 && beat % 2 !== 0) return false;
+            if (p.duration === 3 && beat !== 0) return false;
+          }
+          return true;
+        });
+
+        if (candidates.length === 0) {
+          candidates = [RHYTHM_PATTERNS[0]];
+        }
+
+        const weighted = [];
+        candidates.forEach(c => {
+          let w = 3;
+          if (c.duration === 4 || c.duration === 3) w = 1;
+          else if (c.id === 'hr') w = 1;
+          else if (c.duration === 2) w = 2;
+          for (let i = 0; i < w; i++) weighted.push(c);
+        });
+
+        const chosen = weighted[Math.floor(Math.random() * weighted.length)];
+        items.push({ pattern: chosen, startBeat: beat });
+        beat += chosen.duration;
+      }
+
+      const hasSound = items.some(it => it.pattern.hits.length > 0);
+      if (!hasSound && depth < 10) {
+        return generateMeasure(depth + 1);
+      }
+      return items;
+    }
+
+    function generateScoreData() {
+      stopAllAudio(true);
+      state.scoreRows = [];
+      for (let r = 0; r < state.rows; r++) {
+        const rowMeasures = [];
+        for (let m = 0; m < state.measuresPerRow; m++) {
+          rowMeasures.push(generateMeasure());
+        }
+        state.scoreRows.push(rowMeasures);
+      }
+    }
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs = {}, textContent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, v);
+      }
+      if (textContent !== null) node.textContent = textContent;
+      return node;
+    }
+
+    function drawNoteHead(g, cx, cy, filled = true) {
+      g.appendChild(el('ellipse', {
+        cx, cy, rx: 7.2, ry: 5.2,
+        transform: `rotate(-20 ${cx} ${cy})`,
+        fill: filled ? '#111827' : '#ffffff',
+        stroke: '#111827',
+        'stroke-width': filled ? 0 : 2.3,
+        class: filled ? 'filled-shape' : ''
+      }));
+    }
+
+    function drawWholeNote(g, cx, cy) {
+      g.appendChild(el('ellipse', {
+        cx, cy, rx: 9.5, ry: 6.2,
+        fill: '#ffffff', stroke: '#111827', 'stroke-width': 2.5
+      }));
+      g.appendChild(el('ellipse', {
+        cx, cy, rx: 4.5, ry: 3.8,
+        transform: `rotate(-25 ${cx} ${cy})`,
+        fill: '#ffffff', stroke: '#111827', 'stroke-width': 1.5
+      }));
+    }
+
+    function drawStem(g, x, yBottom, yTop) {
+      g.appendChild(el('line', {
+        x1: x, y1: yBottom, x2: x, y2: yTop,
+        stroke: '#111827', 'stroke-width': 2.1, 'stroke-linecap': 'round'
+      }));
+    }
+
+    function drawFlag(g, stemX, stemTopY) {
+      const d = `M ${stemX},${stemTopY} C ${stemX + 4},${stemTopY + 7} ${stemX + 12},${stemTopY + 11} ${stemX + 9},${stemTopY + 22} C ${stemX + 10},${stemTopY + 14} ${stemX + 4},${stemTopY + 11} ${stemX},${stemTopY + 9} Z`;
+      g.appendChild(el('path', { d, fill: '#111827', class: 'filled-shape' }));
+    }
+
+    function drawDot(g, cx, lineY, offsetX = 13.5, offsetY = -5) {
+      g.appendChild(el('circle', {
+        cx: cx + offsetX, cy: lineY + offsetY, r: 2.7,
+        fill: '#111827', class: 'filled-shape'
+      }));
+    }
+
+    function drawQuarterRest(g, cx, cy) {
+      const d = `M ${cx - 3},${cy - 16} L ${cx + 4.5},${cy - 6.5} L ${cx - 1},${cy} L ${cx + 5},${cy + 7} C ${cx - 1.5},${cy + 6} ${cx - 4},${cy + 11.5} ${cx + 1},${cy + 16} C ${cx - 6},${cy + 13.5} ${cx - 7},${cy + 7.5} ${cx - 1.5},${cy + 3.5} L ${cx - 5},${cy - 1} L ${cx + 1},${cy - 7.5} L ${cx - 4},${cy - 14.5} Z`;
+      g.appendChild(el('path', { d, fill: '#111827', class: 'filled-shape' }));
+    }
+
+    function drawEighthRest(g, cx, cy) {
+      g.appendChild(el('circle', {
+        cx: cx - 3.5, cy: cy - 6.5, r: 3.1,
+        fill: '#111827', class: 'filled-shape'
+      }));
+      const d = `M ${cx - 2.5},${cy - 5} Q ${cx + 3},${cy - 2.5} ${cx + 5.5},${cy - 8.5} L ${cx - 1.5},${cy + 13}`;
+      g.appendChild(el('path', {
+        d, fill: 'none', stroke: '#111827',
+        'stroke-width': 2.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }));
+    }
+
+    function drawHalfRest(g, cx, lineY) {
+      g.appendChild(el('rect', {
+        x: cx - 9, y: lineY - 7, width: 18, height: 7,
+        fill: '#111827', class: 'filled-shape'
+      }));
+    }
+
+    function drawPatternItem(parentSvg, item, measureStartX, beatW, lineY, rowIdx, measureIdx) {
+      const { pattern, startBeat } = item;
+      const g = el('g', {
+        class: 'note-group',
+        'data-row': rowIdx,
+        'data-measure': measureIdx,
+        'data-start-beat': startBeat,
+        'data-duration': pattern.duration
+      });
+
+      const stemH = 40;
+      const stemTop = lineY - stemH;
+      const baseX = measureStartX + startBeat * beatW;
+      const xAt = t => baseX + (t + BEAT_HEAD_OFFSET) * beatW;
+
+      g.appendChild(el('rect', {
+        x: baseX + 1,
+        y: lineY - 48,
+        width: pattern.duration * beatW - 2,
+        height: 102,
+        rx: 8,
+        class: 'beat-bg'
+      }));
+
+      const drawSyllable = (x, text, compact = false) => {
+        if (state.syllableMode === 'none') return;
+        g.appendChild(el('text', {
+          x, y: lineY + 42,
+          class: compact ? 'syllable-text compact' : 'syllable-text'
+        }, text));
+      };
+
+      const labels = state.syllableMode === 'en' ? pattern.en : pattern.ko;
+
+      if (pattern.id === 'q') {
+        const cx = xAt(0);
+        drawNoteHead(g, cx, lineY, true);
+        drawStem(g, cx + 6.4, lineY - 1, stemTop);
+        drawSyllable(cx, labels[0]);
+      } else if (pattern.id === 'qr') {
+        const cx = baseX + beatW * 0.42;
+        drawQuarterRest(g, cx, lineY);
+        drawSyllable(cx, labels[0]);
+      } else if (pattern.id === 'h') {
+        const cx = xAt(0);
+        drawNoteHead(g, cx, lineY, false);
+        drawStem(g, cx + 6.8, lineY - 1, stemTop);
+        drawSyllable(cx + 6, labels[0]);
+      } else if (pattern.id === 'hr') {
+        const cx = baseX + beatW * 0.9;
+        drawHalfRest(g, cx, lineY);
+        drawSyllable(cx, labels[0]);
+      } else if (pattern.id === 'dh') {
+        const cx = xAt(0);
+        drawNoteHead(g, cx, lineY, false);
+        drawStem(g, cx + 6.8, lineY - 1, stemTop);
+        drawDot(g, cx, lineY, 14, -5);
+        drawSyllable(cx + 12, labels[0]);
+      } else if (pattern.id === 'dhr') {
+        const cx = baseX + beatW * 1.35;
+        drawHalfRest(g, cx, lineY);
+        drawDot(g, cx, lineY, 14.5, -3.5);
+        drawSyllable(cx + 3, labels[0]);
+      } else if (pattern.id === 'w') {
+        const cx = xAt(0);
+        drawWholeNote(g, cx, lineY);
+        drawSyllable(cx + 18, labels[0]);
+      } else if (pattern.id === 'ee') {
+        const x1 = xAt(0);
+        const x2 = xAt(0.5);
+        drawNoteHead(g, x1, lineY, true);
+        drawNoteHead(g, x2, lineY, true);
+        drawStem(g, x1 + 6.4, lineY - 1, stemTop);
+        drawStem(g, x2 + 6.4, lineY - 1, stemTop);
+        g.appendChild(el('line', {
+          x1: x1 + 5.5, y1: stemTop + 2, x2: x2 + 7.3, y2: stemTop + 2,
+          stroke: '#111827', 'stroke-width': 5.2
+        }));
+        drawSyllable(x1, labels[0]);
+        drawSyllable(x2, labels[1]);
+      } else if (pattern.id === 'er_e') {
+        const x1 = xAt(0);
+        const x2 = xAt(0.5);
+        drawEighthRest(g, x1 + 4, lineY);
+        drawNoteHead(g, x2, lineY, true);
+        drawStem(g, x2 + 6.4, lineY - 1, stemTop);
+        drawFlag(g, x2 + 6.4, stemTop);
+        drawSyllable(x1 + 4, labels[0]);
+        drawSyllable(x2, labels[1]);
+      } else if (pattern.id === 'e_er') {
+        const x1 = xAt(0);
+        const x2 = xAt(0.5);
+        drawNoteHead(g, x1, lineY, true);
+        drawStem(g, x1 + 6.4, lineY - 1, stemTop);
+        drawFlag(g, x1 + 6.4, stemTop);
+        drawEighthRest(g, x2 + 4, lineY);
+        drawSyllable(x1, labels[0]);
+        drawSyllable(x2 + 4, labels[1]);
+      } else if (pattern.id === 'ssss') {
+        const xs = [0, 0.25, 0.5, 0.75].map(xAt);
+        xs.forEach((x, idx) => {
+          drawNoteHead(g, x, lineY, true);
+          drawStem(g, x + 6.4, lineY - 1, stemTop);
+          drawSyllable(x, labels[idx], true);
+        });
+        [2, 9].forEach(offset => {
+          g.appendChild(el('line', {
+            x1: xs[0] + 5.5, y1: stemTop + offset, x2: xs[3] + 7.3, y2: stemTop + offset,
+            stroke: '#111827', 'stroke-width': 4.4
+          }));
+        });
+      } else if (pattern.id === 'ess') {
+        const xs = [0, 0.5, 0.75].map(xAt);
+        xs.forEach((x, idx) => {
+          drawNoteHead(g, x, lineY, true);
+          drawStem(g, x + 6.4, lineY - 1, stemTop);
+          drawSyllable(x, labels[idx], true);
+        });
+        g.appendChild(el('line', {
+          x1: xs[0] + 5.5, y1: stemTop + 2, x2: xs[2] + 7.3, y2: stemTop + 2,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+        g.appendChild(el('line', {
+          x1: xs[1] + 5.5, y1: stemTop + 9, x2: xs[2] + 7.3, y2: stemTop + 9,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+      } else if (pattern.id === 'sse') {
+        const xs = [0, 0.25, 0.5].map(xAt);
+        xs.forEach((x, idx) => {
+          drawNoteHead(g, x, lineY, true);
+          drawStem(g, x + 6.4, lineY - 1, stemTop);
+          drawSyllable(x, labels[idx], true);
+        });
+        g.appendChild(el('line', {
+          x1: xs[0] + 5.5, y1: stemTop + 2, x2: xs[2] + 7.3, y2: stemTop + 2,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+        g.appendChild(el('line', {
+          x1: xs[0] + 5.5, y1: stemTop + 9, x2: xs[1] + 7.3, y2: stemTop + 9,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+      } else if (pattern.id === 'de_s') {
+        const x1 = xAt(0);
+        const x2 = xAt(0.75);
+        drawNoteHead(g, x1, lineY, true);
+        drawStem(g, x1 + 6.4, lineY - 1, stemTop);
+        drawDot(g, x1, lineY);
+        drawNoteHead(g, x2, lineY, true);
+        drawStem(g, x2 + 6.4, lineY - 1, stemTop);
+        g.appendChild(el('line', {
+          x1: x1 + 5.5, y1: stemTop + 2, x2: x2 + 7.3, y2: stemTop + 2,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+        g.appendChild(el('line', {
+          x1: x2 + 6.4 - (x2 - x1) * 0.28, y1: stemTop + 9, x2: x2 + 7.3, y2: stemTop + 9,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+        drawSyllable(x1 + 3, labels[0]);
+        drawSyllable(x2, labels[1]);
+      } else if (pattern.id === 's_de') {
+        const x1 = xAt(0);
+        const x2 = xAt(0.25);
+        drawNoteHead(g, x1, lineY, true);
+        drawStem(g, x1 + 6.4, lineY - 1, stemTop);
+        drawNoteHead(g, x2, lineY, true);
+        drawStem(g, x2 + 6.4, lineY - 1, stemTop);
+        drawDot(g, x2, lineY);
+        g.appendChild(el('line', {
+          x1: x1 + 5.5, y1: stemTop + 2, x2: x2 + 7.3, y2: stemTop + 2,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+        g.appendChild(el('line', {
+          x1: x1 + 5.5, y1: stemTop + 9, x2: x1 + 6.4 + (x2 - x1) * 0.52, y2: stemTop + 9,
+          stroke: '#111827', 'stroke-width': 4.4
+        }));
+        drawSyllable(x1, labels[0]);
+        drawSyllable(x2 + 5, labels[1]);
+      } else if (pattern.id === 'eqe') {
+        const x1 = xAt(0);
+        const x2 = xAt(0.5);
+        const x3 = xAt(1.5);
+        [x1, x2, x3].forEach((x, idx) => {
+          drawNoteHead(g, x, lineY, true);
+          drawStem(g, x + 6.4, lineY - 1, stemTop);
+          drawSyllable(x, labels[idx]);
+        });
+        drawFlag(g, x1 + 6.4, stemTop);
+        drawFlag(g, x3 + 6.4, stemTop);
+      } else if (pattern.id === 'dqe') {
+        const x1 = xAt(0);
+        const x2 = xAt(1.5);
+        drawNoteHead(g, x1, lineY, true);
+        drawStem(g, x1 + 6.4, lineY - 1, stemTop);
+        drawDot(g, x1, lineY);
+        drawNoteHead(g, x2, lineY, true);
+        drawStem(g, x2 + 6.4, lineY - 1, stemTop);
+        drawFlag(g, x2 + 6.4, stemTop);
+        drawSyllable(x1 + 6, labels[0]);
+        drawSyllable(x2, labels[1]);
+      } else if (pattern.id === 'e_dq') {
+        const x1 = xAt(0);
+        const x2 = xAt(0.5);
+        drawNoteHead(g, x1, lineY, true);
+        drawStem(g, x1 + 6.4, lineY - 1, stemTop);
+        drawFlag(g, x1 + 6.4, stemTop);
+        drawNoteHead(g, x2, lineY, true);
+        drawStem(g, x2 + 6.4, lineY - 1, stemTop);
+        drawDot(g, x2, lineY);
+        drawSyllable(x1, labels[0]);
+        drawSyllable(x2 + 6, labels[1]);
+      }
+
+      g.appendChild(el('text', {
+        x: baseX + (pattern.duration * beatW) * 0.5,
+        y: lineY + 67,
+        class: 'grade-mark'
+      }, ''));
+
+      parentSvg.appendChild(g);
+    }
+
+    function createPlayheadSprite(rowIdx) {
+      const sprite = el('g', {
+        class: 'playhead-sprite',
+        'data-playhead-row': rowIdx
+      });
+      sprite.appendChild(el('rect', {
+        x: -7, y: 24, width: 14, height: 112, rx: 6,
+        class: 'playhead-glow'
+      }));
+      sprite.appendChild(el('line', {
+        x1: 0, y1: 24, x2: 0, y2: 136,
+        'stroke-width': 3, 'stroke-linecap': 'round',
+        class: 'playhead-line'
+      }));
+      sprite.appendChild(el('polygon', {
+        points: '-6,16 6,16 0,25',
+        class: 'playhead-head'
+      }));
+      sprite.appendChild(el('text', {
+        x: 0, y: 13,
+        class: 'playhead-count'
+      }, ''));
+      return sprite;
+    }
+
+    function renderScore() {
+      const board = document.getElementById('score-board');
+      board.innerHTML = '';
+      board.setAttribute('data-rows', state.rows);
+
+      const measures = state.measuresPerRow;
+      const viewW = measures === 1 ? 680 : 960;
+      const viewH = 158;
+      const lineY = 76;
+      const startX = 24;
+      const timeSigW = 48;
+      const endPad = 24;
+      const usableW = viewW - startX - timeSigW - endPad;
+      const measureW = usableW / measures;
+      const beatW = measureW / 4;
+
+      state.scoreRows.forEach((rowMeasures, rowIdx) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'score-row';
+
+        const svg = el('svg', { viewBox: `0 0 ${viewW} ${viewH}`, xmlns: SVG_NS });
+
+        svg.appendChild(el('line', {
+          x1: startX, y1: lineY, x2: viewW - endPad, y2: lineY,
+          stroke: '#334155', 'stroke-width': 1.8
+        }));
+
+        svg.appendChild(el('line', {
+          x1: startX, y1: lineY - 22, x2: startX, y2: lineY + 22,
+          stroke: '#111827', 'stroke-width': 2.5
+        }));
+
+        const tsX = startX + 24;
+        svg.appendChild(el('text', {
+          x: tsX, y: lineY - 4, 'text-anchor': 'middle',
+          'font-size': '26', 'font-weight': '800', fill: '#111827'
+        }, '4'));
+        svg.appendChild(el('text', {
+          x: tsX, y: lineY + 22, 'text-anchor': 'middle',
+          'font-size': '26', 'font-weight': '800', fill: '#111827'
+        }, '4'));
+
+        rowMeasures.forEach((items, mIdx) => {
+          const mBoxStart = startX + timeSigW + mIdx * measureW;
+          const mContentStart = mBoxStart + 6;
+
+          if (state.showBeatNums) {
+            for (let b = 0; b < 4; b++) {
+              svg.appendChild(el('text', {
+                x: mContentStart + (b + BEAT_HEAD_OFFSET) * beatW,
+                y: 22,
+                class: 'beat-num-text'
+              }, String(b + 1)));
+            }
+          }
+
+          items.forEach(item => {
+            drawPatternItem(svg, item, mContentStart, beatW, lineY, rowIdx, mIdx);
+          });
+
+          const barX = mBoxStart + measureW;
+          const isLastMeasureInScore = (rowIdx === state.scoreRows.length - 1) && (mIdx === measures - 1);
+          if (isLastMeasureInScore) {
+            svg.appendChild(el('line', {
+              x1: barX - 6, y1: lineY - 22, x2: barX - 6, y2: lineY + 22,
+              stroke: '#111827', 'stroke-width': 1.8
+            }));
+            svg.appendChild(el('line', {
+              x1: barX, y1: lineY - 22, x2: barX, y2: lineY + 22,
+              stroke: '#111827', 'stroke-width': 4.5
+            }));
+          } else {
+            svg.appendChild(el('line', {
+              x1: barX, y1: lineY - 22, x2: barX, y2: lineY + 22,
+              stroke: '#111827', 'stroke-width': 2
+            }));
+          }
+        });
+
+        // 사용자 탭 위치 표시용 레이어
+        svg.appendChild(el('g', {
+          class: 'tap-markers-layer',
+          'data-tap-layer-row': rowIdx
+        }));
+
+        svg.appendChild(createPlayheadSprite(rowIdx));
+
+        rowDiv.appendChild(svg);
+        board.appendChild(rowDiv);
+      });
+
+      board._layout = { startX, timeSigW, measureW, beatW, contentOffset: 6, lineY };
+      updateFocusBadge();
+    }
+
+    function generateAndRender() {
+      generateScoreData();
+      renderScore();
+    }
+
+    function updateFocusBadge() {
+      const badge = document.getElementById('focus-info-badge');
+      badge.textContent = `4/4박자 · ${state.measuresPerRow}마디 · ${state.bpm} BPM`;
+    }
+
+    function enterFocusMode() {
+      state.isFocusMode = true;
+      document.body.classList.add('focus-mode');
+      updateFocusBadge();
+    }
+
+    function exitFocusMode() {
+      state.isFocusMode = false;
+      document.body.classList.remove('focus-mode');
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      if (!state.isPlaying && state.quizPhase === 'idle') {
+        document.getElementById('status-banner').textContent = '';
+      }
+    }
+
+    function toggleBrowserFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('btn-fullscreen');
+      btn.textContent = document.fullscreenElement ? '⛶ 전체화면 해제' : '⛶ 모니터 전체화면';
+    });
+
+    // ---------------- Web Audio API 준비 & 지연 계산 ----------------
+    let audioCtx = null;
+    let playbackTimers = [];
+
+    async function prepareAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+        await new Promise(r => setTimeout(r, 40));
+      }
+      return audioCtx;
+    }
+
+    function getAudioOutputDelaySec() {
+      if (!audioCtx) return 0.03 + state.extraSyncMs / 1000;
+      const hwOut = typeof audioCtx.outputLatency === 'number' && audioCtx.outputLatency > 0 ? audioCtx.outputLatency : 0.03;
+      const hwBase = typeof audioCtx.baseLatency === 'number' && audioCtx.baseLatency > 0 ? audioCtx.baseLatency : 0.01;
+      return Math.max(0, hwOut + hwBase + state.extraSyncMs / 1000);
+    }
+
+    function getTapInputCompensationSec() {
+      return getAudioOutputDelaySec() + 0.02;
+    }
+
+    function playMetronomeClick(time, isAccent = false) {
+      const ctx = audioCtx;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(isAccent ? 1200 : 880, time);
+      gain.gain.setValueAtTime(0.001, time);
+      gain.gain.exponentialRampToValueAtTime(isAccent ? 0.35 : 0.2, time + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(time);
+      osc.stop(time + 0.07);
+    }
+
+    function playRhythmTap(time) {
+      const ctx = audioCtx;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(580, time);
+      osc.frequency.exponentialRampToValueAtTime(220, time + 0.07);
+
+      gain.gain.setValueAtTime(0.001, time);
+      gain.gain.exponentialRampToValueAtTime(0.65, time + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(time);
+      osc.stop(time + 0.1);
+    }
+
+    // ---------------- 통합 세로 스프라이트 + 음표 하이라이트 동기화 ----------------
+    let playheadRafId = null;
+
+    function hideAllPlayheads() {
+      if (playheadRafId) {
+        cancelAnimationFrame(playheadRafId);
+        playheadRafId = null;
+      }
+      document.querySelectorAll('.playhead-sprite').forEach(s => {
+        s.classList.remove('visible', 'mode-quiz', 'mode-listen', 'countin-wait');
+        const cnt = s.querySelector('.playhead-count');
+        if (cnt) cnt.textContent = '';
+      });
+    }
+
+    function getPlayheadX(mIdx, beatInMeasure) {
+      const layout = document.getElementById('score-board')._layout;
+      if (!layout) return 0;
+      const mContentStart = layout.startX + layout.timeSigW + mIdx * layout.measureW + layout.contentOffset;
+      return mContentStart + (beatInMeasure + BEAT_HEAD_OFFSET) * layout.beatW;
+    }
+
+    function startPlayheadAnimation(activeStartTime, endTime, secPerBeat, modeClass, highlightNotes = false) {
+      if (playheadRafId) {
+        cancelAnimationFrame(playheadRafId);
+        playheadRafId = null;
+      }
+
+      const layout = document.getElementById('score-board')._layout;
+      if (!layout) return;
+
+      const beatsPerRow = state.measuresPerRow * 4;
+      const sprites = Array.from(document.querySelectorAll('.playhead-sprite'));
+      const beat1X = getPlayheadX(0, 0);
+      const preRollBeat = (layout.startX - beat1X) / layout.beatW;
+
+      const noteEvents = [];
+      if (highlightNotes) {
+        let bOff = 0;
+        state.scoreRows.forEach((rowMeasures, rowIdx) => {
+          rowMeasures.forEach((items, mIdx) => {
+            items.forEach(item => {
+              noteEvents.push({
+                startBeat: bOff + item.startBeat,
+                endBeat: bOff + item.startBeat + item.pattern.duration,
+                rowIdx,
+                mIdx,
+                itemStartBeat: item.startBeat
+              });
+            });
+            bOff += 4;
+          });
+        });
+      }
+
+      let lastHighlightedKey = '';
+
+      function frame() {
+        if (!audioCtx) return;
+        const visualNow = audioCtx.currentTime - getAudioOutputDelaySec();
+
+        if (visualNow >= endTime) {
+          hideAllPlayheads();
+          clearHighlights();
+          return;
+        }
+
+        const totalBeat = (visualNow - activeStartTime) / secPerBeat;
+
+        if (totalBeat < 0) {
+          const countNum = Math.min(4, Math.max(1, Math.floor(totalBeat + 4) + 1));
+          const isApproaching = totalBeat >= preRollBeat;
+          const x = isApproaching
+            ? beat1X + totalBeat * layout.beatW
+            : layout.startX;
+
+          sprites.forEach((sp, idx) => {
+            sp.classList.remove('mode-quiz', 'mode-listen');
+            sp.classList.add(modeClass);
+            const cnt = sp.querySelector('.playhead-count');
+
+            if (idx === 0) {
+              sp.classList.add('visible');
+              sp.classList.toggle('countin-wait', !isApproaching);
+              sp.setAttribute('transform', `translate(${x.toFixed(2)}, 0)`);
+              if (cnt) cnt.textContent = totalBeat >= -4.05 ? String(countNum) : '';
+            } else {
+              sp.classList.remove('visible');
+              if (cnt) cnt.textContent = '';
+            }
+          });
+        } else {
+          const rowIdx = Math.floor(totalBeat / beatsPerRow);
+          if (rowIdx >= state.rows) {
+            hideAllPlayheads();
+            clearHighlights();
+            return;
+          }
+
+          const beatInRow = totalBeat - rowIdx * beatsPerRow;
+          const mIdx = Math.floor(beatInRow / 4);
+          const beatInMeasure = beatInRow - mIdx * 4;
+          const x = getPlayheadX(mIdx, beatInMeasure);
+
+          sprites.forEach((sp, idx) => {
+            sp.classList.remove('mode-quiz', 'mode-listen', 'countin-wait');
+            sp.classList.add(modeClass);
+            const cnt = sp.querySelector('.playhead-count');
+            if (cnt) cnt.textContent = '';
+
+            if (idx === rowIdx) {
+              sp.classList.add('visible');
+              sp.setAttribute('transform', `translate(${x.toFixed(2)}, 0)`);
+            } else {
+              sp.classList.remove('visible');
+            }
+          });
+
+          if (highlightNotes) {
+            const activeEv = noteEvents.find(ev => totalBeat >= ev.startBeat && totalBeat < ev.endBeat);
+            if (activeEv) {
+              const key = `${activeEv.rowIdx}-${activeEv.mIdx}-${activeEv.itemStartBeat}`;
+              if (key !== lastHighlightedKey) {
+                lastHighlightedKey = key;
+                clearHighlights();
+                const target = document.querySelector(
+                  `.note-group[data-row="${activeEv.rowIdx}"][data-measure="${activeEv.mIdx}"][data-start-beat="${activeEv.itemStartBeat}"]`
+                );
+                if (target) target.classList.add('active-beat');
+              }
+            }
+          }
+        }
+
+        playheadRafId = requestAnimationFrame(frame);
+      }
+
+      playheadRafId = requestAnimationFrame(frame);
+    }
+
+    // ---------------- 마이크 박수/타격 인식 ----------------
+    let micStream = null;
+    let micAnalyser = null;
+    let micRafId = null;
+    let micNoiseFloor = 0.015;
+    let lastMicHitTime = 0;
+
+    async function ensureMicReady() {
+      const ctx = await prepareAudioContext();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('마이크 미지원');
+      }
+      if (!micStream) {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
+        });
+        const src = ctx.createMediaStreamSource(micStream);
+        micAnalyser = ctx.createAnalyser();
+        micAnalyser.fftSize = 1024;
+        src.connect(micAnalyser);
+      }
+      startMicMonitor();
+    }
+
+    function startMicMonitor() {
+      if (!micAnalyser || micRafId) return;
+      const buf = new Float32Array(micAnalyser.fftSize);
+      const meterFill = document.getElementById('mic-meter-fill');
+      const sensSlider = document.getElementById('mic-sens');
+
+      function loop() {
+        if (!micAnalyser) return;
+        micAnalyser.getFloatTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+        const rms = Math.sqrt(sum / buf.length);
+
+        micNoiseFloor = micNoiseFloor * 0.92 + rms * 0.08;
+        const threshold = Number(sensSlider.value) * 0.01;
+        const pct = Math.min(100, (rms / Math.max(threshold * 2, 0.05)) * 100);
+        meterFill.style.width = `${pct}%`;
+
+        if (audioCtx) {
+          const now = audioCtx.currentTime;
+          const minGap = Math.min(0.145, state.quizSecPerBeat * 0.21);
+          if (
+            (state.quizPhase === 'countin' || state.quizPhase === 'practice' || (state.quizPhase === 'transition' && now <= state.quizGradeEndLimit)) &&
+            rms > threshold &&
+            rms > micNoiseFloor * 2.2 &&
+            now - lastMicHitTime > minGap
+          ) {
+            lastMicHitTime = now;
+            recordUserTap(now);
+          }
+        }
+
+        micRafId = requestAnimationFrame(loop);
+      }
+      micRafId = requestAnimationFrame(loop);
+    }
+
+    function stopMicMonitor() {
+      if (micRafId) {
+        cancelAnimationFrame(micRafId);
+        micRafId = null;
+      }
+      document.getElementById('mic-meter-fill').style.width = '0%';
+    }
+
+    document.querySelectorAll('input[name="quiz-input-mode"]').forEach(radio => {
+      radio.addEventListener('change', async () => {
+        state.quizInputMode = radio.value;
+        const micControls = document.getElementById('mic-controls');
+        if (state.quizInputMode === 'mic') {
+          micControls.classList.add('visible');
+          try {
+            await ensureMicReady();
+          } catch (err) {
+            alert('마이크 접근 권한을 얻지 못해 탭 입력(Space/터치) 모드로 전환합니다.');
+            document.querySelector('input[name="quiz-input-mode"][value="tap"]').checked = true;
+            state.quizInputMode = 'tap';
+            micControls.classList.remove('visible');
+          }
+        } else {
+          micControls.classList.remove('visible');
+          stopMicMonitor();
+        }
+      });
+    });
+
+    function clearHighlights() {
+      document.querySelectorAll('.note-group.active-beat').forEach(n => n.classList.remove('active-beat'));
+    }
+
+    function clearGrades() {
+      document.querySelectorAll('.note-group').forEach(n => {
+        n.classList.remove('grade-perfect', 'grade-good', 'grade-miss');
+        const mark = n.querySelector('.grade-mark');
+        if (mark) mark.textContent = '';
+      });
+      document.querySelectorAll('.tap-markers-layer').forEach(layer => {
+        layer.innerHTML = '';
+      });
+    }
+
+    function renderTapMarkers(userTaps, secPerBeat) {
+      const board = document.getElementById('score-board');
+      const layout = board._layout;
+      if (!layout) return;
+
+      const beatsPerRow = state.measuresPerRow * 4;
+      const totalBeats = state.rows * beatsPerRow;
+
+      userTaps.forEach(ut => {
+        const beatFloat = Math.max(-0.2, Math.min(totalBeats - 0.05, (ut - state.quizPracticeStart) / secPerBeat));
+        const rowIdx = Math.max(0, Math.min(state.rows - 1, Math.floor(beatFloat / beatsPerRow)));
+        const beatInRow = beatFloat - rowIdx * beatsPerRow;
+        const mIdx = Math.max(0, Math.min(state.measuresPerRow - 1, Math.floor(beatInRow / 4)));
+        const beatInMeasure = beatInRow - mIdx * 4;
+        const x = getPlayheadX(mIdx, beatInMeasure);
+        const y = layout.lineY + 14;
+
+        const layer = document.querySelector(`.tap-markers-layer[data-tap-layer-row="${rowIdx}"]`);
+        if (layer) {
+          layer.appendChild(el('polygon', {
+            points: `${x},${y - 4.5} ${x + 4.5},${y} ${x},${y + 4.5} ${x - 4.5},${y}`,
+            class: 'user-tap-marker'
+          }));
+        }
+      });
+    }
+
+    function updateControlButtons() {
+      const btnPlay = document.getElementById('btn-play');
+      const btnFocusPlay = document.getElementById('btn-focus-play');
+      const btnQuiz = document.getElementById('btn-quiz');
+      const btnFocusQuiz = document.getElementById('btn-focus-quiz');
+
+      if (state.isPlaying) {
+        [btnPlay, btnFocusPlay].forEach(b => { b.textContent = '■ 정지'; b.classList.add('playing'); });
+      } else {
+        btnPlay.textContent = '▶ 들어보기';
+        btnFocusPlay.textContent = state.isFocusMode ? '▶ 다시 듣기' : '▶ 들어보기';
+        [btnPlay, btnFocusPlay].forEach(b => b.classList.remove('playing'));
+      }
+
+      const quizRunning = state.quizPhase !== 'idle' && state.quizPhase !== 'finished';
+      if (quizRunning) {
+        [btnQuiz, btnFocusQuiz].forEach(b => { b.textContent = '■ 퀴즈 중지'; b.classList.add('playing'); });
+      } else {
+        btnQuiz.textContent = '🎯 퀴즈 시작';
+        btnFocusQuiz.textContent = '🎯 퀴즈';
+        [btnQuiz, btnFocusQuiz].forEach(b => b.classList.remove('playing'));
+      }
+    }
+
+    function stopAllAudio(clearQuizUI = false) {
+      state.isPlaying = false;
+      state.quizPhase = 'idle';
+      playbackTimers.forEach(t => clearTimeout(t));
+      playbackTimers = [];
+      clearHighlights();
+      hideAllPlayheads();
+      document.getElementById('score-board').classList.remove('quiz-hide-syllables');
+
+      const statusEl = document.getElementById('status-banner');
+      statusEl.classList.remove('quiz-active');
+      statusEl.textContent = '';
+
+      if (clearQuizUI) {
+        clearGrades();
+        document.getElementById('quiz-interaction-area').classList.remove('visible');
+        document.getElementById('quiz-result-card').classList.remove('visible');
+      }
+      updateControlButtons();
+    }
+
+    // ---------------- 일반 들어보기 모드 ----------------
+    async function startPlayback() {
+      if (state.isPlaying) {
+        stopAllAudio(false);
+        return;
+      }
+      if (state.quizPhase !== 'idle' && state.quizPhase !== 'finished') {
+        stopAllAudio(true);
+      } else {
+        clearGrades();
+        document.getElementById('quiz-interaction-area').classList.remove('visible');
+      }
+
+      if (document.getElementById('chk-autofocus').checked && !state.isFocusMode) {
+        enterFocusMode();
+      }
+
+      const ctx = await prepareAudioContext();
+      state.isPlaying = true;
+      updateControlButtons();
+
+      const statusEl = document.getElementById('status-banner');
+      const useMetronome = document.getElementById('chk-metronome').checked;
+      const secPerBeat = 60 / state.bpm;
+      const totalScoreBeats = state.rows * state.measuresPerRow * 4;
+
+      const startTime = ctx.currentTime + 0.45;
+      const activeStartTime = startTime + 4 * secPerBeat;
+      const endTime = activeStartTime + totalScoreBeats * secPerBeat;
+      const audioDelay = getAudioOutputDelaySec();
+
+      startPlayheadAnimation(activeStartTime, endTime, secPerBeat, 'mode-listen', true);
+
+      for (let b = 0; b < 4; b++) {
+        const t = startTime + b * secPerBeat;
+        playMetronomeClick(t, b === 0);
+        const msDelay = (t + audioDelay - ctx.currentTime) * 1000;
+        playbackTimers.push(setTimeout(() => {
+          statusEl.textContent = `예비박 카운트: ${b + 1}`;
+        }, Math.max(0, msDelay)));
+      }
+
+      let currentBeatOffset = 4;
+      state.scoreRows.forEach((rowMeasures, rowIdx) => {
+        rowMeasures.forEach((items, mIdx) => {
+          for (let b = 0; b < 4; b++) {
+            const t = startTime + (currentBeatOffset + b) * secPerBeat;
+            if (useMetronome) {
+              playMetronomeClick(t, b === 0);
+            }
+            const msDelay = (t + audioDelay - ctx.currentTime) * 1000;
+            playbackTimers.push(setTimeout(() => {
+              statusEl.textContent = state.rows > 1
+                ? `연주 중 (${rowIdx + 1}번째 줄 - ${mIdx + 1}마디 ${b + 1}박)`
+                : `연주 중 (${mIdx + 1}마디 ${b + 1}박)`;
+            }, Math.max(0, msDelay)));
+          }
+
+          items.forEach(item => {
+            const itemBeat = currentBeatOffset + item.startBeat;
+            item.pattern.hits.forEach(hitOffset => {
+              playRhythmTap(startTime + (itemBeat + hitOffset) * secPerBeat);
+            });
+          });
+
+          currentBeatOffset += 4;
+        });
+      });
+
+      const totalEndMs = (endTime + audioDelay - ctx.currentTime) * 1000 + 40;
+      playbackTimers.push(setTimeout(() => {
+        state.isPlaying = false;
+        clearHighlights();
+        hideAllPlayheads();
+        updateControlButtons();
+        if (state.isFocusMode) {
+          statusEl.textContent = '연주 완료! 다시 듣거나 퀴즈에 도전해 보세요.';
+        } else {
+          statusEl.textContent = '';
+        }
+      }, Math.max(0, totalEndMs)));
+    }
+
+    // ---------------- 총체적 리듬 패턴 평가 & 채점 ----------------
+    function getJudgeConfig(secPerBeat) {
+      if (state.quizJudgeLevel === 'strict') {
+        return {
+          patternPerfectTol: Math.min(0.055, secPerBeat * 0.085),
+          patternMaxTol: Math.min(0.11, secPerBeat * 0.16),
+          entryGrace: 0.04,
+          goodCredit: 0.75,
+          maxExtraPenalty: 8
+        };
+      }
+      if (state.quizJudgeLevel === 'normal') {
+        return {
+          patternPerfectTol: Math.min(0.075, secPerBeat * 0.115),
+          patternMaxTol: Math.min(0.14, secPerBeat * 0.19),
+          entryGrace: 0.06,
+          goodCredit: 0.85,
+          maxExtraPenalty: 6
+        };
+      }
+      return {
+        patternPerfectTol: Math.min(0.10, secPerBeat * 0.145),
+        patternMaxTol: Math.min(0.165, secPerBeat * 0.225),
+        entryGrace: 0.085,
+        goodCredit: 0.90,
+        maxExtraPenalty: 4
+      };
+    }
+
+    function recordUserTap(explicitTime = null) {
+      if (!audioCtx) return;
+      const rawTime = explicitTime !== null ? explicitTime : audioCtx.currentTime;
+      const isAllowedPhase =
+        state.quizPhase === 'countin' ||
+        state.quizPhase === 'practice' ||
+        (state.quizPhase === 'transition' && rawTime <= state.quizGradeEndLimit);
+
+      if (!isAllowedPhase) return;
+
+      const t = rawTime - getTapInputCompensationSec();
+      const captureMargin = Math.min(0.52, Math.max(0.40, state.quizSecPerBeat * 0.62));
+
+      if (t >= state.quizPracticeStart - captureMargin && t <= state.quizPracticeEnd + captureMargin) {
+        state.userTaps.push(t);
+      }
+
+      const tapPad = document.getElementById('btn-tap-pad');
+      tapPad.classList.add('tapped');
+      setTimeout(() => tapPad.classList.remove('tapped'), 90);
+    }
+
+    function alignAndMatchPattern(expectedHits, userTaps, centerTime, patternMaxTol) {
+      if (expectedHits.length === 0 || userTaps.length === 0) {
+        return { delta: 0, scale: 1, matchedPairs: [], usedUser: new Set() };
+      }
+
+      // 쉼표 뒤 늦은 진입 + 블루투스 지연까지 넉넉히 탐색 (단, 인접 박자 오매칭은 다수 매칭 우선으로 방지)
+      const deltaSet = [0];
+      const maxShift = Math.min(0.52, Math.max(0.38, state.quizSecPerBeat * 0.62));
+      expectedHits.forEach(eh => {
+        userTaps.forEach(ut => {
+          const d = ut - eh.time;
+          if (Math.abs(d) <= maxShift) {
+            if (!deltaSet.some(existing => Math.abs(existing - d) < 0.015)) {
+              deltaSet.push(d);
+            }
+          }
+        });
+      });
+
+      const scales = expectedHits.length >= 2 ? [0.92, 0.96, 1.0, 1.04, 1.08] : [1.0];
+      let best = {
+        objective: -Infinity,
+        delta: 0,
+        scale: 1,
+        matchedPairs: [],
+        usedUser: new Set()
+      };
+
+      for (const scale of scales) {
+        for (const delta of deltaSet) {
+          const pairs = [];
+          for (let eIdx = 0; eIdx < expectedHits.length; eIdx++) {
+            const eTime = expectedHits[eIdx].time;
+            for (let uIdx = 0; uIdx < userTaps.length; uIdx++) {
+              const uAligned = centerTime + ((userTaps[uIdx] - delta) - centerTime) / scale;
+              const absErr = Math.abs(uAligned - eTime);
+              if (absErr <= patternMaxTol) {
+                pairs.push({ eIdx, uIdx, absErr, signedDiff: uAligned - eTime });
+              }
+            }
+          }
+          pairs.sort((a, b) => a.absErr - b.absErr);
+
+          const usedE = new Set();
+          const usedU = new Set();
+          const matched = [];
+          let errSumSq = 0;
+
+          for (const p of pairs) {
+            if (usedE.has(p.eIdx) || usedU.has(p.uIdx)) continue;
+            usedE.add(p.eIdx);
+            usedU.add(p.uIdx);
+            matched.push(p);
+            errSumSq += p.absErr * p.absErr;
+          }
+
+          const obj =
+            matched.length * 100 -
+            errSumSq * 250 -
+            Math.abs(delta) * 0.8 -
+            Math.abs(scale - 1) * 1.5;
+
+          if (obj > best.objective) {
+            best = { objective: obj, delta, scale, matchedPairs: matched, usedUser: usedU };
+          }
+        }
+      }
+
+      return best;
+    }
+
+    function gradeQuiz() {
+      const secPerBeat = state.quizSecPerBeat;
+      const { patternPerfectTol, patternMaxTol, entryGrace, goodCredit, maxExtraPenalty } = getJudgeConfig(secPerBeat);
+
+      const expectedHits = [];
+      const groupList = [];
+      let beatOffset = 0;
+
+      state.scoreRows.forEach((rowMeasures, rowIdx) => {
+        rowMeasures.forEach((items, mIdx) => {
+          items.forEach(item => {
+            const gStart = state.quizPracticeStart + (beatOffset + item.startBeat) * secPerBeat;
+            const gEnd = gStart + item.pattern.duration * secPerBeat;
+            const groupObj = {
+              rowIdx, mIdx, startBeat: item.startBeat,
+              gStart, gEnd,
+              hitIndices: [],
+              hasExtraTap: false
+            };
+            const gIdx = groupList.length;
+            groupList.push(groupObj);
+
+            item.pattern.hits.forEach(hOff => {
+              const hitTime = state.quizPracticeStart + (beatOffset + item.startBeat + hOff) * secPerBeat;
+              const hIdx = expectedHits.length;
+              expectedHits.push({ time: hitTime, gIdx, matched: false, diff: 0, quality: 'miss' });
+              groupObj.hitIndices.push(hIdx);
+            });
+          });
+          beatOffset += 4;
+        });
+      });
+
+      const centerTime = (state.quizPracticeStart + state.quizPracticeEnd) * 0.5;
+      const alignment = alignAndMatchPattern(expectedHits, state.userTaps, centerTime, patternMaxTol);
+
+      alignment.matchedPairs.forEach(p => {
+        const eh = expectedHits[p.eIdx];
+        eh.matched = true;
+        eh.diff = p.signedDiff;
+        eh.quality = p.absErr <= patternPerfectTol ? 'perfect' : 'good';
+      });
+
+      let extraTaps = 0;
+      state.userTaps.forEach((ut, uIdx) => {
+        if (alignment.usedUser.has(uIdx)) return;
+        extraTaps++;
+        const uAligned = centerTime + ((ut - alignment.delta) - centerTime) / alignment.scale;
+        const owner = groupList.find(g => uAligned >= g.gStart + 0.05 && uAligned <= g.gEnd - 0.05);
+        if (owner) owner.hasExtraTap = true;
+      });
+
+      const totalHits = expectedHits.length;
+      const matchedCount = alignment.matchedPairs.length;
+      let earnedCredit = 0;
+      let sqResidualSum = 0;
+
+      expectedHits.forEach(eh => {
+        if (eh.matched) {
+          sqResidualSum += eh.diff * eh.diff;
+          earnedCredit += eh.quality === 'perfect' ? 1.0 : goodCredit;
+        }
+      });
+
+      const coverage = totalHits > 0 ? matchedCount / totalHits : (extraTaps === 0 ? 1 : 0);
+      const basePatternPct = totalHits > 0 ? (earnedCredit / totalHits) * 100 : 100;
+      const penaltyPerExtra = Math.min(maxExtraPenalty, 60 / Math.max(totalHits, 6));
+      const patternScore = Math.max(0, Math.round(basePatternPct - extraTaps * penaltyPerExtra));
+
+      let stabilityRaw = 0;
+      if (totalHits === 1 && matchedCount === 1) {
+        stabilityRaw = 100;
+      } else if (matchedCount >= 2) {
+        const rmsErr = Math.sqrt(sqResidualSum / matchedCount);
+        const scaleDrift = Math.abs(alignment.scale - 1);
+        const jitterPenalty = Math.max(0, (rmsErr - 0.025) / Math.max(0.08, secPerBeat * 0.14)) * 32;
+        const scalePenalty = Math.max(0, scaleDrift - 0.02) * 280;
+        stabilityRaw = Math.max(0, Math.min(100, Math.round(100 - jitterPenalty - scalePenalty)));
+      } else if (matchedCount === 1) {
+        stabilityRaw = 60;
+      }
+      const stabilityScore = Math.round(stabilityRaw * coverage);
+
+      let entryRaw = 0;
+      const absDelta = Math.abs(alignment.delta);
+      if (matchedCount > 0) {
+        if (absDelta <= entryGrace) {
+          entryRaw = 100;
+        } else {
+          const excess = absDelta - entryGrace;
+          entryRaw = Math.max(30, Math.round(100 - (excess / 0.35) * 65));
+        }
+      }
+      const entryScore = Math.round(entryRaw * coverage);
+
+      const finalScore = Math.max(0, Math.min(100, Math.round(
+        patternScore * 0.60 +
+        stabilityScore * 0.20 +
+        entryScore * 0.20
+      )));
+
+      clearGrades();
+      renderTapMarkers(state.userTaps, secPerBeat);
+
+      groupList.forEach(g => {
+        const dom = document.querySelector(
+          `.note-group[data-row="${g.rowIdx}"][data-measure="${g.mIdx}"][data-start-beat="${g.startBeat}"]`
+        );
+        if (!dom) return;
+        const mark = dom.querySelector('.grade-mark');
+
+        if (g.hitIndices.length === 0) {
+          if (g.hasExtraTap) {
+            dom.classList.add('grade-miss');
+            if (mark) mark.textContent = '✗';
+          } else {
+            dom.classList.add('grade-perfect');
+            if (mark) mark.textContent = '✓';
+          }
+        } else {
+          const hits = g.hitIndices.map(idx => expectedHits[idx]);
+          const allMatched = hits.every(h => h.matched);
+          const allPerfect = hits.every(h => h.quality === 'perfect');
+
+          if (allMatched && allPerfect && !g.hasExtraTap) {
+            dom.classList.add('grade-perfect');
+            if (mark) mark.textContent = '✓';
+          } else if (allMatched) {
+            dom.classList.add('grade-good');
+            if (mark) mark.textContent = '△';
+          } else {
+            dom.classList.add('grade-miss');
+            if (mark) mark.textContent = '✗';
+          }
+        }
+      });
+
+      const deltaMs = Math.round(alignment.delta * 1000);
+      let entryMsg = '정박 진입';
+      if (matchedCount === 0) entryMsg = state.userTaps.length > 0 ? `기준과 ${deltaMs >= 0 ? '+' : ''}${deltaMs}ms 이상 차이` : '입력 감지 안됨';
+      else if (deltaMs > entryGrace * 1000) entryMsg = `+${deltaMs}ms 늦게 진입`;
+      else if (deltaMs < -entryGrace * 1000) entryMsg = `${deltaMs}ms 빠르게 진입`;
+
+      let tempoMsg = '';
+      if (alignment.scale > 1.03) tempoMsg = ' · 약간 느려짐';
+      else if (alignment.scale < 0.97) tempoMsg = ' · 약간 빨라짐';
+
+      let summaryMsg = '';
+      if (finalScore >= 95) summaryMsg = '완벽합니다! 리듬과 박자감 모두 훌륭해요.';
+      else if (patternScore >= 90 && entryScore < 80) summaryMsg = `리듬 패턴은 아주 정확해요! (${entryMsg})`;
+      else if (finalScore >= 85) summaryMsg = '잘했어요! 리듬 흐름이 아주 안정적입니다.';
+      else if (finalScore >= 70) summaryMsg = '좋아요! ✗ 표시된 부분만 정답으로 확인해 보세요.';
+      else summaryMsg = '보라색 ◆(내 입력 위치)과 2라운드 정답 소리를 비교해 보세요.';
+
+      document.getElementById('res-score').textContent = `${finalScore}점`;
+      document.getElementById('res-summary').textContent = summaryMsg;
+
+      const metricsEl = document.getElementById('res-metrics');
+      metricsEl.innerHTML = `
+        <span class="metric-pill">🎵 리듬 패턴 <strong>${patternScore}%</strong> (${matchedCount}/${totalHits}, 오타 ${extraTaps})</span>
+        <span class="metric-pill">🥁 템포 안정 <strong>${stabilityScore}%</strong>${tempoMsg}</span>
+        <span class="metric-pill">⏱️ 박자 합치 <strong>${entryScore}%</strong> (${entryMsg})</span>
+        <span class="metric-pill">👆 감지된 입력 <strong>${state.userTaps.length}회</strong></span>
+      `;
+      document.getElementById('quiz-result-card').classList.add('visible');
+
+      return finalScore;
+    }
+
+    async function startQuiz() {
+      const isRunning = state.quizPhase !== 'idle' && state.quizPhase !== 'finished';
+      if (isRunning) {
+        stopAllAudio(true);
+        return;
+      }
+
+      if (state.isPlaying) {
+        stopAllAudio(false);
+      }
+
+      if (state.quizInputMode === 'mic') {
+        try {
+          await ensureMicReady();
+        } catch (err) {
+          alert('마이크를 사용할 수 없어 탭 입력(Space/터치) 모드로 진행합니다.');
+          document.querySelector('input[name="quiz-input-mode"][value="tap"]').checked = true;
+          state.quizInputMode = 'tap';
+          document.getElementById('mic-controls').classList.remove('visible');
+        }
+      }
+
+      if (document.getElementById('chk-autofocus').checked && !state.isFocusMode) {
+        enterFocusMode();
+      }
+
+      clearGrades();
+      clearHighlights();
+      hideAllPlayheads();
+
+      const board = document.getElementById('score-board');
+      const hideSyl = document.getElementById('chk-quiz-hide-syl').checked;
+      board.classList.toggle('quiz-hide-syllables', hideSyl);
+
+      document.getElementById('quiz-interaction-area').classList.add('visible');
+      document.getElementById('quiz-result-card').classList.remove('visible');
+
+      const tapPad = document.getElementById('btn-tap-pad');
+      tapPad.classList.remove('disabled-pad');
+      tapPad.textContent = state.quizInputMode === 'mic'
+        ? '🎤 박수 또는 소리로 리듬을 연주하세요! (탭도 가능)'
+        : '👏 박자에 맞춰 여기를 탭하거나 Space 키를 누르세요!';
+
+      const ctx = await prepareAudioContext();
+      const secPerBeat = 60 / state.bpm;
+      const totalScoreBeats = state.rows * state.measuresPerRow * 4;
+      const audioDelay = getAudioOutputDelaySec();
+      const startTime = ctx.currentTime + 0.45;
+      const gradeMargin = Math.min(0.52, Math.max(0.40, secPerBeat * 0.62));
+
+      state.quizPhase = 'countin';
+      state.quizSecPerBeat = secPerBeat;
+      state.quizPracticeStart = startTime + 4 * secPerBeat;
+      state.quizPracticeEnd = state.quizPracticeStart + totalScoreBeats * secPerBeat;
+      state.quizGradeEndLimit = state.quizPracticeEnd + gradeMargin + audioDelay;
+      state.userTaps = [];
+      updateControlButtons();
+
+      const statusEl = document.getElementById('status-banner');
+      statusEl.classList.add('quiz-active');
+      statusEl.textContent = '🎯 잠시 후 예비박 1, 2, 3, 4가 시작됩니다...';
+
+      startPlayheadAnimation(state.quizPracticeStart, state.quizPracticeEnd, secPerBeat, 'mode-quiz', false);
+
+      for (let b = 0; b < 4; b++) {
+        const t = startTime + b * secPerBeat;
+        playMetronomeClick(t, b === 0);
+        const msDelay = (t + audioDelay - ctx.currentTime) * 1000;
+        playbackTimers.push(setTimeout(() => {
+          statusEl.textContent = `🎯 1라운드 준비! 예비박: ${b + 1}`;
+        }, Math.max(0, msDelay)));
+      }
+
+      let currentBeat = 4;
+      state.scoreRows.forEach((rowMeasures, rowIdx) => {
+        rowMeasures.forEach((items, mIdx) => {
+          for (let b = 0; b < 4; b++) {
+            const t = startTime + (currentBeat + b) * secPerBeat;
+            playMetronomeClick(t, b === 0);
+            const msDelay = (t + audioDelay - ctx.currentTime) * 1000;
+            playbackTimers.push(setTimeout(() => {
+              state.quizPhase = 'practice';
+              statusEl.textContent = state.rows > 1
+                ? `🎯 1라운드 (메트로놈만 · 직접 연주): ${rowIdx + 1}번째 줄 ${mIdx + 1}마디 ${b + 1}박`
+                : `🎯 1라운드 (메트로놈만 · 직접 연주): ${mIdx + 1}마디 ${b + 1}박`;
+            }, Math.max(0, msDelay)));
+          }
+          currentBeat += 4;
+        });
+      });
+
+      const bridgeStartBeat = currentBeat;
+      const gradeTime = startTime + bridgeStartBeat * secPerBeat + gradeMargin + audioDelay;
+      const gradeMs = (gradeTime - ctx.currentTime) * 1000;
+      const answerStartTime = startTime + (bridgeStartBeat + 4) * secPerBeat;
+      const answerEndTime = answerStartTime + totalScoreBeats * secPerBeat;
+
+      for (let b = 0; b < 4; b++) {
+        const t = startTime + (bridgeStartBeat + b) * secPerBeat;
+        playMetronomeClick(t, b === 0);
+        const msDelay = (t + audioDelay - ctx.currentTime) * 1000;
+        playbackTimers.push(setTimeout(() => {
+          state.quizPhase = 'transition';
+          if (b === 0) {
+            startPlayheadAnimation(answerStartTime, answerEndTime, secPerBeat, 'mode-listen', true);
+          }
+          tapPad.classList.add('disabled-pad');
+          tapPad.textContent = '🎧 2라운드: 정답 리듬을 들어보세요!';
+          statusEl.textContent = `정답 확인 준비 (${b + 1})`;
+        }, Math.max(0, msDelay)));
+      }
+
+      playbackTimers.push(setTimeout(() => {
+        const score = gradeQuiz();
+        board.classList.remove('quiz-hide-syllables');
+        statusEl.textContent = `채점 결과: ${score}점! 이제 정답 리듬을 들려드립니다.`;
+      }, Math.max(0, gradeMs)));
+
+      currentBeat += 4;
+      state.scoreRows.forEach((rowMeasures, rowIdx) => {
+        rowMeasures.forEach((items, mIdx) => {
+          for (let b = 0; b < 4; b++) {
+            const t = startTime + (currentBeat + b) * secPerBeat;
+            playMetronomeClick(t, b === 0);
+            const msDelay = (t + audioDelay - ctx.currentTime) * 1000;
+            playbackTimers.push(setTimeout(() => {
+              state.quizPhase = 'answer';
+              statusEl.textContent = state.rows > 1
+                ? `🔊 2라운드 (정답 재생): ${rowIdx + 1}번째 줄 ${mIdx + 1}마디 ${b + 1}박`
+                : `🔊 2라운드 (정답 재생): ${mIdx + 1}마디 ${b + 1}박`;
+            }, Math.max(0, msDelay)));
+          }
+
+          items.forEach(item => {
+            const itemBeat = currentBeat + item.startBeat;
+            item.pattern.hits.forEach(hitOffset => {
+              playRhythmTap(startTime + (itemBeat + hitOffset) * secPerBeat);
+            });
+          });
+
+          currentBeat += 4;
+        });
+      });
+
+      const endMs = (answerEndTime + audioDelay - ctx.currentTime) * 1000 + 40;
+      playbackTimers.push(setTimeout(() => {
+        state.quizPhase = 'finished';
+        clearHighlights();
+        hideAllPlayheads();
+        updateControlButtons();
+        const scoreTxt = document.getElementById('res-score').textContent;
+        statusEl.textContent = `퀴즈 완료! (${scoreTxt}) — 다시 도전하거나 새 문제로 연습하세요.`;
+      }, Math.max(0, endMs)));
+    }
+
+    document.getElementById('btn-generate').addEventListener('click', e => { e.currentTarget.blur(); generateAndRender(); });
+    document.getElementById('btn-focus-generate').addEventListener('click', e => { e.currentTarget.blur(); generateAndRender(); });
+    document.getElementById('btn-play').addEventListener('click', e => { e.currentTarget.blur(); startPlayback(); });
+    document.getElementById('btn-focus-play').addEventListener('click', e => { e.currentTarget.blur(); startPlayback(); });
+    document.getElementById('btn-quiz').addEventListener('click', e => { e.currentTarget.blur(); startQuiz(); });
+    document.getElementById('btn-focus-quiz').addEventListener('click', e => { e.currentTarget.blur(); startQuiz(); });
+
+    const tapPadEl = document.getElementById('btn-tap-pad');
+    tapPadEl.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      recordUserTap();
+    });
+
+    document.getElementById('btn-retry-quiz').addEventListener('click', e => { e.currentTarget.blur(); startQuiz(); });
+    document.getElementById('btn-next-quiz').addEventListener('click', e => {
+      e.currentTarget.blur();
+      generateAndRender();
+      startQuiz();
+    });
+
+    document.getElementById('btn-open-focus').addEventListener('click', () => {
+      enterFocusMode();
+      updateControlButtons();
+    });
+    document.getElementById('btn-exit-focus').addEventListener('click', () => {
+      stopAllAudio(false);
+      exitFocusMode();
+      updateControlButtons();
+    });
+    document.getElementById('btn-fullscreen').addEventListener('click', toggleBrowserFullscreen);
+
+    document.getElementById('btn-print').addEventListener('click', () => {
+      stopAllAudio(true);
+      exitFocusMode();
+      window.print();
+    });
+
+    const bpmSlider = document.getElementById('bpm-slider');
+    const bpmVal = document.getElementById('bpm-val');
+    bpmSlider.addEventListener('input', () => {
+      state.bpm = Number(bpmSlider.value);
+      bpmVal.textContent = state.bpm;
+      updateFocusBadge();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.quizPhase === 'countin' || state.quizPhase === 'practice' || state.quizPhase === 'transition') {
+          if (!e.repeat) recordUserTap();
+        } else {
+          generateAndRender();
+        }
+      } else if (e.code === 'Enter') {
+        e.preventDefault();
+        startPlayback();
+      } else if (e.code === 'Escape' && state.isFocusMode) {
+        e.preventDefault();
+        stopAllAudio(false);
+        exitFocusMode();
+        updateControlButtons();
+      }
+    });
+
+    renderCheckboxes();
+    generateAndRender();
+  </script>
+</body>
+</html>
